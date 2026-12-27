@@ -39,10 +39,10 @@ namespace PBD
 			const Real rl = r.norm();
 			const Real q = rl/m_radius;
 #ifndef NO_DISTANCE_TEST
-			if (q <= 1.0)
+			if (q <= static_cast<Real>(1.0))
 #endif
 			{
-				if (q <= 0.5)
+				if (q <= static_cast<Real>(0.5))
 				{
 					const Real q2 = q*q;
 					const Real q3 = q2*q;
@@ -50,7 +50,10 @@ namespace PBD
 				}
 				else
 				{
-					res = m_k * (static_cast<Real>(2.0)*pow(static_cast<Real>(1.0)-q,3));
+					const Real factor = static_cast<Real>(1.0) - q;
+					const Real factor2 = factor * factor;
+					const Real factor3 = factor2 * factor;
+					res = m_k * (static_cast<Real>(2.0) * factor3);
 				}
 			}
 			return res;
